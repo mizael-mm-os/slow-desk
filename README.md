@@ -44,7 +44,7 @@ Open http://127.0.0.1:3210 and follow the tour. The sender confirms bank transfe
 flowchart LR
   B[Browser] --> A[One app<br/>catalog, stock, orders,<br/>payments, suggestions]
   P[Payment simulator] -->|signed message| A
-  A -->|order, stock, money and queue| D[(PostgreSQL)]
+  A -->|orders, stock,<br/>money, queue| D[(PostgreSQL)]
   S[Sender] -->|takes what is due| D
   S -->|one key per sale| R[Sales report]
   A -->|three tests| L[(Separate lab database)]
