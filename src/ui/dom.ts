@@ -16,9 +16,17 @@ export async function toBench() {
   document.getElementById("bench")?.scrollIntoView();
 }
 
+const showFoothold = () => (document.querySelector("#next + .coach") ?? document.querySelector(".foothold"))?.scrollIntoView({ block: "nearest" });
+
 export async function toFoothold() {
   await painted();
-  (document.querySelector("#next + .coach") ?? document.querySelector(".foothold"))?.scrollIntoView({ block: "nearest" });
+  showFoothold();
+}
+
+export async function toScene() {
+  await painted();
+  toTop("instant");
+  showFoothold();
 }
 
 export function leaving() {

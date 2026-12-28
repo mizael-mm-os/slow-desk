@@ -35,6 +35,7 @@ async function borrow(page: Page, names: LabName[]) {
   for (const name of names) {
     await page.route(`**/api/lab/${name}`, async (route) => {
       const response = await route.fetch();
+      await new Promise((resolve) => setTimeout(resolve, 1000));
       await route.fulfill({ response, json: { ...(await response.json()), replayed: true, at: AT, ...(name === "notices" ? { yourOrder: false } : {}) } });
     });
   }
@@ -63,10 +64,15 @@ for (const [locale, width, height] of [["en", 1366, 768], ["pt", 360, 780]] as c
         await borrow(page, LABS);
         await enterTour(page, address);
         for (const [index, name] of LABS.entries()) {
-          await page.locator("#go").click();
+          await expect(page.locator("#go")).toBeVisible();
+          await page.waitForTimeout(200);
+          await page.locator("#go").evaluate((button: HTMLElement) => {
+            scrollTo({ top: 215, behavior: "instant" });
+            button.click();
+          });
           await expect(page.locator(".telling .link")).toBeVisible();
           await expect(page.locator(".last-run")).toContainText(text.note);
-          await expect(page.locator(".last-run")).toBeInViewport();
+          await expect(page.locator(".last-run")).toBeInViewport({ ratio: 1, timeout: 2000 });
           await expect(page.locator("#lead")).toHaveText(text.titles[index]!);
           await expect(page.locator(".crowd .me")).toHaveCount(0);
           await shot(page, `honest-${width}-${name}-start`);

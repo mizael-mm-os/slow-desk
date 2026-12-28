@@ -2,7 +2,7 @@ import type { LabName, OrderView, ReceiptLine, ShopView } from "@/contract";
 import type { Copy } from "@/i18n/en";
 import { api, type Failure } from "../api";
 import type { ProductId } from "../catalog";
-import { arrived, focusOn, isWide, leaving, pace, painted, toBench, toFoothold, toTop, wait } from "../dom";
+import { arrived, focusOn, isWide, leaving, pace, painted, toBench, toFoothold, toScene, toTop, wait } from "../dom";
 import * as bags from "./bag";
 import * as papers from "./paper";
 import { pickPlace } from "./place";
@@ -263,7 +263,7 @@ export function createStore(shop: ShopView, windowMs: number, tour: boolean, cop
     const turn = (turns[name] += 1);
     const current = () => turn === turns[name];
     set({ problem: null, labs: { ...state.labs, [name]: { stage: "run", run: null, shown: 0, back: 0 } } });
-    void (state.tour ? toFoothold() : toBench());
+    void (state.tour ? toScene() : toBench());
     let reply = await api.lab(name);
     if (state.tour && !reply.ok && reply.error === "busy" && current()) {
       await wait(pauseFor(reply));
@@ -278,7 +278,10 @@ export function createStore(shop: ShopView, windowMs: number, tour: boolean, cop
       return;
     }
     setLab(name, { run: reply.data as never });
-    if (state.tour) return playTour(name, turn);
+    if (state.tour) {
+      if (reply.data.replayed) void toScene();
+      return playTour(name, turn);
+    }
     const own = !reply.data.replayed;
     if (own) set({ runs: { ...state.runs, [name]: state.runs[name] + 1 } });
     const head: Entry = { id: `test-${name}`, type: "test", lab: name, run: state.runs[name] };
@@ -323,7 +326,7 @@ export function createStore(shop: ShopView, windowMs: number, tour: boolean, cop
     if (turn !== turns[name]) return;
     setLab(name, { stage: "done" });
     set({ open: Math.max(state.open, name === "notices" ? 2 : 3), said: summary(name) });
-    void toFoothold();
+    void toScene();
     void focusOn("next");
   }
 
