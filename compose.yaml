@@ -1,0 +1,23 @@
+name: slow-desk
+
+services:
+  db:
+    image: postgres:17-alpine
+    command: postgres -c shared_buffers=32MB -c max_connections=60
+    environment:
+      POSTGRES_USER: store_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?run npm run setup}
+      POSTGRES_DB: slow_desk
+    ports:
+      - "127.0.0.1:${DB_PORT:-55460}:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "store_owner", "-d", "slow_desk"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  data:

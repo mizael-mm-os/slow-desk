@@ -1,0 +1,112 @@
+.shelves {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.shelf {
+  background: var(--ground);
+  border-radius: 20px;
+  padding: 34px 12px 10px;
+  -webkit-mask: radial-gradient(circle at 50% 15px, #0000 5px, #000 5.8px) 50% 0/22px 100% round;
+  mask: radial-gradient(circle at 50% 15px, #0000 5px, #000 5.8px) 50% 0/22px 100% round;
+}
+
+.shelf h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1;
+  padding: 0 8px;
+}
+
+.shelf ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.shelf li:first-child {
+  grid-column: 1/-1;
+}
+
+.item {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  border-radius: 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.item:hover {
+  background: color-mix(in srgb, var(--slip) 32%, transparent);
+}
+
+.item:focus-visible {
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+
+.item svg {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.shelf li:first-child svg {
+  max-width: 270px;
+}
+
+.shelf li:not(:first-child) svg {
+  max-width: 150px;
+}
+
+.item b {
+  font-weight: 700;
+  line-height: 1.15;
+  font-size: 1rem;
+}
+
+.shelf li:first-child b {
+  font-size: 1.25rem;
+}
+
+.item .num {
+  margin-top: 2px;
+  font-size: .9375rem;
+}
+
+.item .left {
+  font-weight: 600;
+  font-size: .875rem;
+  font-family: var(--body);
+}
+
+.item.out svg {
+  opacity: .45;
+}
+
+.foot {
+  padding: 8px 16px 28px;
+  color: var(--mut);
+  font-size: .9375rem;
+  text-wrap: pretty;
+}
+
+.slip .cap b {
+  display: block;
+  color: var(--slip-ink);
+  font-weight: 700;
+}
+
+.sub.run {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sub.run span+span {
+  white-space: nowrap;
+}

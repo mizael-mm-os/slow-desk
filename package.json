@@ -1,0 +1,46 @@
+{
+  "name": "slow-desk",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup": "node scripts/setup.ts",
+    "db": "node scripts/db.ts",
+    "learn": "node scripts/learn.ts",
+    "dev": "next dev -H 127.0.0.1 -p 3210",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3210",
+    "sender": "node scripts/sender.ts",
+    "status": "node scripts/status.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint --max-warnings 0",
+    "test:logic": "node --test tests/logic/*.test.ts",
+    "test:db": "node --test --test-concurrency=1 tests/db/*.test.ts",
+    "test:learn": "node --test tests/db/heavy/suggestions.test.ts",
+    "test:race": "node --test tests/db/heavy/last-unit.test.ts",
+    "test:lab": "node --test tests/db/heavy/lab.test.ts",
+    "test:lab-race": "node --test tests/db/heavy/lab-race.test.ts",
+    "test:routes": "node --test --test-concurrency=1 tests/routes/*.test.ts",
+    "test:browser": "playwright test",
+    "test:browser:short": "playwright test --grep-invert \"(390|768|1920)-|360-(en-dark|pt)|1366-(en|pt-light)\""
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "pg": "8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "typescript": "5.9.3"
+  }
+}

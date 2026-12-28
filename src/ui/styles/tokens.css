@@ -1,0 +1,53 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f6f2e8;
+  --ink: #1a2138;
+  --mut: #555a6d;
+  --line: #1a213830;
+  --canary: #f7d570;
+  --pink: #f4bdb9;
+  --mint: #b7dbc8;
+  --act: #c2330b;
+  --act-h: #a12805;
+  --act-ink: #fff;
+  --carbon: #1f2b52;
+  --carbon-2: #141d3a;
+  --on-carbon: #f3eee0;
+  --ring: #1a2138;
+  --slip: #fffdf6;
+  --slip-ink: #1a2138;
+  --slip-mut: #52576a;
+  --slip-line: #1a21382e;
+  --bad: #a92407;
+  --good: #176244;
+  --body: "Bricolage Grotesque", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --strip: 30px;
+  --bar: 60px;
+}
+
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #131829;
+  --ink: #f3eee0;
+  --mut: #b6bacb;
+  --line: #f3eee030;
+  --canary: #c28d16;
+  --pink: #69383f;
+  --mint: #28524a;
+  --act: #ff8a5e;
+  --act-h: #ffa37f;
+  --act-ink: #1c1220;
+  --carbon: #0a0e1c;
+  --carbon-2: #050812;
+  --ring: #ffd76a;
+  --slip: #efe8d8;
+}

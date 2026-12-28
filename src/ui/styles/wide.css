@@ -1,0 +1,449 @@
+@container(min-width:560px) {
+  
+.hero {
+    grid-template-columns: 1.05fr 1fr;
+    padding: 32px 20px 32px 32px;
+  }
+  
+.hero h1 {
+    font-size: clamp(2.5rem, 5.7cqi, 4.25rem);
+  }
+  
+.stage {
+    padding: 22px;
+  }
+  
+.bench {
+    gap: 16px;
+  }
+  
+.slip {
+    padding: 18px 18px 28px;
+  }
+  
+.slip .big {
+    font-size: clamp(3rem, 8cqi, 6.5rem);
+  }
+  
+.slip h3 {
+    display: flex;
+    align-items: flex-end;
+    font-size: 1.0625rem;
+  }
+  
+.slip .big small {
+    font-size: .42em;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin-right: .12em;
+    vertical-align: .08em;
+  }
+  
+.slip .cap {
+    font-size: 1rem;
+  }
+  
+.lead h2 {
+    font-size: clamp(1.8rem, 3.7cqi, 2.75rem);
+  }
+  
+.tabs {
+    justify-self: start;
+    grid-template-columns: repeat(3, auto);
+  }
+  
+.tabs button {
+    padding: 4px 18px;
+    font-size: .9375rem;
+  }
+  
+.rows {
+    font-size: .875rem;
+  }
+  .rows li {
+    min-height: 34px;
+  }
+  
+.crowd {
+    gap: 7px 5px;
+  }
+  
+.card dl {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+  
+.shelf ul {
+    grid-template-columns: 1.35fr 1fr 1fr;
+    align-items: end;
+  }
+  
+.shelf li:first-child {
+    grid-column: auto;
+  }
+}
+
+
+@container(min-width:840px) {
+  
+.top {
+    margin: 0 24px;
+  }
+  
+.bar {
+    padding: 0 24px 0 28px;
+  }
+  
+.hero {
+    padding: 36px 28px 36px 40px;
+    min-height: 470px;
+  }
+  
+.stage {
+    padding: 24px 28px 26px;
+    min-height: 470px;
+    align-content: start;
+  }
+  
+.bench {
+    grid-template-columns: 1fr 1fr 1.18fr;
+    align-items: stretch;
+  }
+  
+.pic {
+    display: grid;
+    place-items: center;
+    grid-area: 1/3/span 4;
+  }
+  .slip {
+    grid-row: 1/span 4;
+  }
+  .mid {
+    display: none;
+  }
+  .ran .lead .row {
+    display: flex;
+  }
+  
+.pic svg {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+  }
+  
+.card {
+    grid-area: 1/3/span 4;
+    padding: 14px 18px;
+  }
+  
+.card dl {
+    grid-template-columns: 1fr;
+  }
+  
+.card dl > div {
+    padding: 5px 0;
+  }
+  
+.card dt {
+    font-size: .8125rem;
+    line-height: 1.25;
+  }
+  
+.card dd {
+    font-size: .9375rem;
+    line-height: 1.28;
+  }
+  
+.shelves {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 20px 24px;
+  }
+  
+.shelf ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+.shelf li:first-child {
+    grid-column: 1/-1;
+  }
+}
+
+
+@media(min-width:1024px) {
+  @container(min-width:640px) and (max-width:839.9px) {
+    
+.stage {
+      padding: 16px 18px 18px;
+      gap: 12px;
+    }
+    
+.lead h2 {
+      font-size: 1.75rem;
+    }
+    
+.lead p {
+      margin-top: 5px;
+      font-size: .9375rem;
+    }
+    
+.lead .row {
+      margin-top: 10px;
+    }
+    
+.bench {
+      grid-template-columns: 1fr 1fr 1.32fr;
+      gap: 12px;
+    }
+    
+.slip {
+      grid-row: 1/span 4;
+      padding: 14px 13px 24px;
+    }
+    
+.slip .big {
+      font-size: 2.9rem;
+    }
+    
+.slip h3,
+    .slip .cap {
+      font-size: .9375rem;
+    }
+    
+.crowd {
+      gap: 6px 2px;
+    }
+    
+.pic {
+      display: grid;
+      place-items: center;
+      grid-area: 1/3/span 4;
+    }
+    
+.pic svg {
+      width: 100%;
+      height: auto;
+    }
+    
+.mid {
+      display: none;
+    }
+    
+.ran .lead .row {
+      display: flex;
+    }
+    
+.card {
+      grid-area: 1/3/span 4;
+      padding: 12px 14px;
+    }
+    
+.card h3 {
+      font-size: 1.125rem;
+      padding-bottom: 5px;
+    }
+    
+.card dl {
+      grid-template-columns: 1fr;
+    }
+    
+.card dl > div {
+      padding: 4px 0;
+    }
+    
+.card dt {
+      font-size: .8125rem;
+      line-height: 1.2;
+    }
+    
+.card dd {
+      font-size: .875rem;
+      line-height: 1.25;
+    }
+  }
+}
+
+
+@container(min-width:840px) {
+  .foot {
+    padding: 8px 24px 28px;
+  }
+}
+
+
+@container(min-width:1200px) {
+  
+.foot {
+    padding: 8px 40px 36px;
+  }
+  
+.top {
+    margin: 0 40px;
+  }
+  .bar {
+    padding: 0 40px 0 44px;
+  }
+  .shelves {
+    padding: 24px 40px;
+    gap: 24px;
+  }
+  
+.hero {
+    padding: 48px 48px 48px 60px;
+    min-height: 560px;
+  }
+  .art svg {
+    max-width: 600px;
+  }
+  
+.stage {
+    padding: 36px 44px;
+    gap: 24px;
+    min-height: 560px;
+  }
+  
+.shelf {
+    padding: 40px 22px 18px;
+  }
+  .shelf li:first-child svg {
+    max-width: 330px;
+  }
+  
+.shelf h2 {
+    font-size: 2.25rem;
+  }
+  
+.card dd {
+    font-size: 1.0625rem;
+  }
+  .card dl > div {
+    padding: 8px 0;
+  }
+  .card {
+    padding: 20px 24px;
+  }
+  
+.crowd {
+    gap: 9px;
+  }
+}
+
+
+@media(min-width:660px) {
+  
+.pd {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+  }
+  
+.pd .view {
+    padding: 24px;
+    align-content: center;
+  }
+  
+.pd .view svg {
+    width: 100%;
+    max-width: 340px;
+  }
+  
+.pd .info {
+    padding: 28px 60px 28px 28px;
+  }
+}
+
+
+@media(max-width:659px) {
+  
+dialog,
+  dialog.small {
+    width: 100%;
+    max-height: 90dvh;
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+  }
+  
+.view svg {
+    width: 200px;
+  }
+}
+
+
+@media(max-width:400px) {
+  .strip {
+    font-size: .6875rem;
+    letter-spacing: -.005em;
+  }
+  .bar {
+    padding: 0 10px 0 16px;
+    gap: 0;
+  }
+  .tool {
+    padding: 0 8px;
+  }
+}
+
+
+@media(min-width:1024px) {
+  
+.wrap {
+    grid-template-columns: minmax(0, 1fr) clamp(330px, 28vw, 460px);
+  }
+  
+.shop {
+    padding-bottom: 0;
+  }
+  
+.till,
+  .till.open {
+    position: sticky;
+    top: var(--strip);
+    height: calc(100dvh - var(--strip));
+    border-radius: 0;
+    box-shadow: none;
+    align-self: start;
+  }
+  
+.pull,
+  .thumb {
+    display: none;
+  }
+  
+.till:not(.open) .roll {
+    visibility: visible;
+  }
+  
+.roll {
+    position: relative;
+    padding: 22px clamp(18px, 2vw, 36px) 28px;
+  }
+  
+.till {
+    background: repeating-linear-gradient(0deg, #ffffff0d 0 1px, #0000 1px 28px), repeating-linear-gradient(90deg, #ffffff0d 0 1px, #0000 1px 28px), var(--carbon);
+  }
+  
+.loose {
+    display: block;
+    position: absolute;
+    right: 6%;
+    bottom: 14px;
+    width: min(58%, 250px);
+    rotate: -9deg;
+  }
+  
+.sheet {
+    padding: 26px 22px 34px;
+  }
+}
+
+
+@media(prefers-reduced-motion:no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce) {
+  .line.new {
+    animation: none;
+  }
+}
