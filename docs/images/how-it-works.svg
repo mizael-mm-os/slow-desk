@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">How Slow Desk works</title>
+<desc id="d">The browser and a payment simulator talk to one app. The app saves orders, stock, money and the queue in PostgreSQL. A sender takes what is due from the queue and writes the sales report. The three tests run in a separate lab database.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b2140"/></marker></defs>
+<rect width="1100" height="520" rx="22" fill="#f6f1e4"/>
+<rect x="40" y="60" width="200" height="80" rx="14" fill="#fffdf5"/><text x="140.0" y="107" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2140">Browser</text>
+<rect x="40" y="220" width="200" height="80" rx="14" fill="#fffdf5"/><text x="140.0" y="256" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2140">Payment</text><text x="140.0" y="280" text-anchor="middle" font-size="16" fill="#1b2140">simulator</text>
+<rect x="400" y="110" width="260" height="140" rx="14" fill="#f6d572"/><text x="530.0" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2140">One app</text><text x="530.0" y="189" text-anchor="middle" font-size="16" fill="#1b2140">catalog, stock, orders,</text><text x="530.0" y="211" text-anchor="middle" font-size="16" fill="#1b2140">payments, suggestions</text>
+<rect x="840" y="110" width="220" height="140" rx="14" fill="#1f2a55"/><text x="950.0" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">PostgreSQL</text><text x="950.0" y="189" text-anchor="middle" font-size="16" fill="#ffffff">orders, stock,</text><text x="950.0" y="211" text-anchor="middle" font-size="16" fill="#ffffff">money, queue</text>
+<rect x="400" y="390" width="260" height="80" rx="14" fill="#b9dccb"/><text x="530.0" y="426" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2140">Lab database</text><text x="530.0" y="450" text-anchor="middle" font-size="16" fill="#1b2140">separate from the store</text>
+<rect x="840" y="390" width="220" height="80" rx="14" fill="#fffdf5"/><text x="950.0" y="437" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2140">Sales report</text>
+<rect x="710" y="300" width="120" height="60" rx="14" fill="#f4bdb9"/><text x="770.0" y="337" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2140">Sender</text>
+<path d="M240 100H320V150H394" fill="none" stroke="#1b2140" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M240 260H320V210H394" fill="none" stroke="#1b2140" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="316" y="290" text-anchor="middle" font-size="15" fill="#1b2140">signed message</text>
+<path d="M660 180H834" fill="none" stroke="#1b2140" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="747" y="150" text-anchor="middle" font-size="15" fill="#1b2140">saved together,</text>
+<text x="747" y="169" text-anchor="middle" font-size="15" fill="#1b2140">or not at all</text>
+<path d="M530 250V384" fill="none" stroke="#1b2140" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="518" y="322" text-anchor="end" font-size="15" fill="#1b2140">three tests</text>
+<path d="M900 250V330H836" fill="none" stroke="#1b2140" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="912" y="300" text-anchor="start" font-size="15" fill="#1b2140">takes what is due</text>
+<path d="M770 360V430H834" fill="none" stroke="#1b2140" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="700" y="415" text-anchor="middle" font-size="15" fill="#1b2140">one key</text>
+<text x="700" y="434" text-anchor="middle" font-size="15" fill="#1b2140">per sale</text>
+</svg>

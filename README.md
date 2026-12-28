@@ -40,15 +40,7 @@ Open http://127.0.0.1:3210 and follow the tour. The sender confirms bank transfe
 
 ## 15 minutes: how it works
 
-```mermaid
-flowchart LR
-  B[Browser] --> A[One app<br/>catalog, stock, orders,<br/>payments, suggestions]
-  P[Payment simulator] -->|signed message| A
-  A -->|orders, stock,<br/>money, queue| D[(PostgreSQL)]
-  S[Sender] -->|takes what is due| D
-  S -->|one key per sale| R[Sales report]
-  A -->|three tests| L[(Separate lab database)]
-```
+![The browser and the payment simulator talk to one app. It saves orders, stock, money and the queue in PostgreSQL. A sender reads the queue and fills the sales report. The three tests use a separate lab database.](docs/images/how-it-works.svg)
 
 The money and the record to send are saved together or not at all. The sales report is a table in the same database, standing in for an outside tool.
 
